@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import AuthStatus from "@/components/auth-status";
 import { Suspense } from "react";
+import LoadingDots from "@/components/loading-dots";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -36,8 +37,7 @@ export default async function RootLayout({
     <html lang="en">
       <body className={inter.variable}>
         <Toaster />
-        <Suspense fallback="Loading...">
-          {/* @ts-expect-error Async Server Component */}
+        <Suspense fallback={<LoadingDots />}>
           <AuthStatus />
         </Suspense>
         {children}
